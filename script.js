@@ -124,10 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let indice = 0;
 
   function actualizarFoto() {
-        if (modalWhatsapp) {
-      const texto = `Hola! Quiero consultar/encargar la pieza ${num} - ${name}${precio ? ` (${precio})` : ''}.`;
-      modalWhatsapp.href = `https://wa.me/5491163547874?text=${encodeURIComponent(texto)}`;
-    }
+   
 
     modalImg.src = fotos[indice] || '';
     const mostrarFlechas = fotos.length > 1;
@@ -158,6 +155,11 @@ document.addEventListener('DOMContentLoaded', () => {
     modalImg.alt = name;
 
     actualizarFoto();
+        if (modalWhatsapp) {
+      const texto = `Hola! Quiero consultar/encargar la pieza ${num} - ${name}${precio ? ` (${precio})` : ''}.`;
+      modalWhatsapp.href = `https://wa.me/5491163547874?text=${encodeURIComponent(texto)}`;
+    }
+
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
