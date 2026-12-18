@@ -115,6 +115,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalMaterial = document.getElementById('modal-material');
   const modalPrecio = document.getElementById('modal-precio');
   const modalDesc = document.getElementById('modal-desc');
+    const modalWhatsapp = document.getElementById('modal-whatsapp');
+
   const prevBtn = modal.querySelector('.pieza-modal-nav.prev');
   const nextBtn = modal.querySelector('.pieza-modal-nav.next');
 
@@ -122,6 +124,11 @@ document.addEventListener('DOMContentLoaded', () => {
   let indice = 0;
 
   function actualizarFoto() {
+        if (modalWhatsapp) {
+      const texto = `Hola! Quiero consultar/encargar la pieza ${num} - ${name}${precio ? ` (${precio})` : ''}.`;
+      modalWhatsapp.href = `https://wa.me/5491163547874?text=${encodeURIComponent(texto)}`;
+    }
+
     modalImg.src = fotos[indice] || '';
     const mostrarFlechas = fotos.length > 1;
     prevBtn.classList.toggle('visible', mostrarFlechas);

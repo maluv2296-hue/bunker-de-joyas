@@ -935,3 +935,24 @@ footer a:hover{ color: var(--accent); }
     padding: 1.5rem;
   }
 }
+
+
+.pieza-modal-btn {
+  display: inline-block;
+  margin-top: 1.2rem;
+  padding: 0.85rem 1.4rem;
+  border: 1px solid #f4f4f2;
+  background: #f4f4f2;
+  color: #111111;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.pieza-modal-btn:hover {
+  background: transparent;
+  color: #f4f4f2;
+}
