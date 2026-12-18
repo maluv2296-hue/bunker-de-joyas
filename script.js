@@ -180,4 +180,9 @@ document.addEventListener('DOMContentLoaded', () => {
   overlay.addEventListener('click', cerrarModal);
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('is
+    if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+      cerrarModal();
+    }
+  });
+})();
+
