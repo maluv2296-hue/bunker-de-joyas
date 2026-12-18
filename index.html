@@ -448,6 +448,27 @@
     </footer>
   </div>
 </section>
+  <!-- ====== MODAL DE PIEZA ====== -->
+  <div id="pieza-modal" class="pieza-modal" aria-hidden="true">
+    <div class="pieza-modal-overlay"></div>
+    <div class="pieza-modal-content" role="dialog" aria-modal="true">
+      <button class="pieza-modal-close" aria-label="Cerrar">&times;</button>
+
+      <div class="pieza-modal-gallery">
+        <button class="pieza-modal-nav prev" aria-label="Foto anterior">&#10094;</button>
+        <img id="modal-img" src="" alt="">
+        <button class="pieza-modal-nav next" aria-label="Foto siguiente">&#10095;</button>
+      </div>
+
+      <div class="pieza-modal-info">
+        <div id="modal-num" class="num"></div>
+        <h3 id="modal-name" class="name"></h3>
+        <div id="modal-material" class="material"></div>
+        <div id="modal-precio" class="pieza-modal-precio"></div>
+        <p id="modal-desc" class="pieza-modal-desc"></p>
+      </div>
+    </div>
+  </div>
 
 <script src="script.js" defer></script>
 </body>

@@ -785,3 +785,153 @@ footer a:hover{ color: var(--accent); }
   form.contact-form{ grid-template-columns: 1fr; }
   footer{ flex-direction: column; align-items: flex-start; }
 }
+
+/* ====== MODAL DE PIEZA ====== */
+.pieza {
+  cursor: pointer;
+}
+
+.pieza-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.pieza-modal.is-open {
+  display: flex;
+}
+
+.pieza-modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(4px);
+}
+
+.pieza-modal-content {
+  position: relative;
+  z-index: 1;
+  background: #111111;
+  color: #f4f4f2;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  width: 100%;
+  max-width: 860px;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+}
+
+.pieza-modal-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.9rem;
+  background: none;
+  border: none;
+  color: #f4f4f2;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.pieza-modal-close:hover {
+  opacity: 1;
+}
+
+.pieza-modal-gallery {
+  position: relative;
+  background: #0a0a0a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+}
+
+.pieza-modal-gallery img {
+  width: 100%;
+  height: 100%;
+  max-height: 75vh;
+  object-fit: cover;
+  display: block;
+}
+
+.pieza-modal-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  font-size: 1rem;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.pieza-modal-nav.visible {
+  display: flex;
+}
+
+.pieza-modal-nav.prev { left: 0.75rem; }
+.pieza-modal-nav.next { right: 0.75rem; }
+
+.pieza-modal-info {
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.pieza-modal-info .num {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  opacity: 0.6;
+}
+
+.pieza-modal-info .name {
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+.pieza-modal-info .material {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.pieza-modal-precio {
+  margin-top: 0.8rem;
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.pieza-modal-desc {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  opacity: 0.85;
+}
+
+@media (max-width: 720px) {
+  .pieza-modal-content {
+    grid-template-columns: 1fr;
+  }
+  .pieza-modal-gallery img {
+    max-height: 50vh;
+  }
+  .pieza-modal-info {
+    padding: 1.5rem;
+  }
+}

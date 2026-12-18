@@ -102,3 +102,82 @@ document.addEventListener('DOMContentLoaded', () => {
   })();
 
 });
+// ====== MODAL DE PIEZA ======
+(function () {
+  const modal = document.getElementById('pieza-modal');
+  if (!modal) return;
+
+  const overlay = modal.querySelector('.pieza-modal-overlay');
+  const closeBtn = modal.querySelector('.pieza-modal-close');
+  const modalImg = document.getElementById('modal-img');
+  const modalNum = document.getElementById('modal-num');
+  const modalName = document.getElementById('modal-name');
+  const modalMaterial = document.getElementById('modal-material');
+  const modalPrecio = document.getElementById('modal-precio');
+  const modalDesc = document.getElementById('modal-desc');
+  const prevBtn = modal.querySelector('.pieza-modal-nav.prev');
+  const nextBtn = modal.querySelector('.pieza-modal-nav.next');
+
+  let fotos = [];
+  let indice = 0;
+
+  function actualizarFoto() {
+    modalImg.src = fotos[indice] || '';
+    const mostrarFlechas = fotos.length > 1;
+    prevBtn.classList.toggle('visible', mostrarFlechas);
+    nextBtn.classList.toggle('visible', mostrarFlechas);
+  }
+
+  function abrirModal(pieza) {
+    const img = pieza.querySelector('img');
+    const num = pieza.querySelector('.num')?.textContent.trim() || '';
+    const name = pieza.querySelector('.name')?.textContent.trim() || '';
+    const material = pieza.querySelector('.material')?.textContent.trim() || '';
+    const precio = pieza.dataset.precio || '';
+    const desc = pieza.dataset.desc || '';
+
+    fotos = pieza.dataset.fotos
+      ? pieza.dataset.fotos.split(',').map((f) => f.trim()).filter(Boolean)
+      : (img ? [img.getAttribute('src')] : []);
+    indice = 0;
+
+    modalNum.textContent = num;
+    modalName.textContent = name;
+    modalMaterial.textContent = material;
+    modalPrecio.textContent = precio;
+    modalPrecio.style.display = precio ? 'block' : 'none';
+    modalDesc.textContent = desc;
+    modalDesc.style.display = desc ? 'block' : 'none';
+    modalImg.alt = name;
+
+    actualizarFoto();
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function cerrarModal() {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.pieza').forEach((pieza) => {
+    pieza.addEventListener('click', () => abrirModal(pieza));
+  });
+
+  prevBtn.addEventListener('click', () => {
+    indice = (indice - 1 + fotos.length) % fotos.length;
+    actualizarFoto();
+  });
+
+  nextBtn.addEventListener('click', () => {
+    indice = (indice + 1) % fotos.length;
+    actualizarFoto();
+  });
+
+  closeBtn.addEventListener('click', cerrarModal);
+  overlay.addEventListener('click', cerrarModal);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('is
